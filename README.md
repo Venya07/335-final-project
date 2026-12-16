@@ -20,7 +20,6 @@ mythology and Sparta entries from a free external API, with a MongoDB-backed
 - Express 5 with two routers (`routes/entries.js`, `routes/favorites.js`)
 - EJS templates with partials (`templates/`)
 - MongoDB Atlas through Mongoose (`models/Favorite.js`)
-- Google Fonts: Cinzel (headings) and Lora (body); styles in `public/css/style.css`
 
 ## External API
 
@@ -55,7 +54,6 @@ models/Favorite.js     Mongoose model ("favorites" collection)
 utils/mythApi.js       fetch helpers for the external API
 templates/             EJS views
 templates/partials/    header, footer, entry card, entry list, attested filter
-public/css/style.css   Stylesheet
 ```
 
 ## Running locally

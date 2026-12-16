@@ -1,5 +1,5 @@
-<p class="count"><%= entries.length %> <%= entries.length === 1 ? "entry" : "entries" %></p>
-<ul class="card-list">
+<p><%= entries.length %> <%= entries.length === 1 ? "entry" : "entries" %></p>
+<ul>
    <% entries.forEach((entry) => { %>
    <%- include("entryCard", { entry }) %>
    <% }); %>

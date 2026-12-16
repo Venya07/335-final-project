@@ -1,7 +1,7 @@
 <%- include("partials/header") %>
    <h1><%= heading %></h1>
 
-   <ul class="category-links">
+   <ul>
       <li><a href="/entries">all</a></li>
       <% categories.forEach((category) => { %>
       <li><a href="/entries/category/<%= category %>"><%= category %></a></li>
@@ -11,7 +11,7 @@
    <%- include("partials/attestedFilter", { formAction, query, attestedOnly }) %>
 
    <% if (entries.length === 0) { %>
-   <p class="empty">No entries to show.</p>
+   <p>No entries to show.</p>
    <% } else { %>
    <%- include("partials/entryList", { entries }) %>
    <% } %>

@@ -1,9 +1,9 @@
-<li class="card">
+<li>
    <h3><a href="/entries/<%= encodeURIComponent(entry.id) %>"><%= entry.name %></a></h3>
-   <p class="meta">
-      <a class="category-tag" href="/entries/category/<%= entry.category %>"><%= entry.category %></a>
+   <p>
+      <a href="/entries/category/<%= entry.category %>"><%= entry.category %></a>
       <% if (entry.attested_in_ancient_sources) { %>
-      <span class="badge">Attested</span>
+      <span>Attested</span>
       <% } %>
    </p>
    <p><%= entry.summary %></p>

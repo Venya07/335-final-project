@@ -19,7 +19,6 @@ const app = express();
 app.set("view engine", "ejs");
 app.set("views", path.resolve(__dirname, "templates"));
 app.use(express.urlencoded({ extended: false }));
-app.use(express.static(path.resolve(__dirname, "public")));
 
 app.get("/", (request, response) => {
    response.render("index", { title: "Home", categories: CATEGORIES });

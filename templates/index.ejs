@@ -1,5 +1,5 @@
 <%- include("partials/header") %>
-   <section class="hero">
+   <section>
       <h1>Gods, Monsters &amp; the Warriors of Sparta</h1>
       <p>
          Greek mythology is the body of stories the ancient Greeks told about their gods,
@@ -16,14 +16,14 @@
          Browse the entries below by category, search by name, and save your favorites
          with a personal note.
       </p>
-      <form class="search-form big" action="/entries/search" method="get">
+      <form action="/entries/search" method="get">
          <input type="search" name="q" placeholder="Try Zeus, Leonidas, Hydra..." aria-label="Search by name" required>
          <input type="submit" value="Search">
       </form>
    </section>
 
    <h2>Categories</h2>
-   <ul class="category-grid">
+   <ul>
       <% categories.forEach((category) => { %>
       <li><a href="/entries/category/<%= category %>"><%= category %></a></li>
       <% }); %>
