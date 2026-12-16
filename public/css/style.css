@@ -45,3 +45,13 @@ a {
    padding: 12px 16px;
    margin-bottom: 12px;
 }
+
+/* Home page picture */
+.hero-image {
+   display: block;
+   width: 100%;
+   max-width: 900px;
+   border: 2px solid #f5c542;
+   border-radius: 6px;
+   margin-bottom: 16px;
+}
