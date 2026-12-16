@@ -54,6 +54,7 @@ models/Favorite.js     Mongoose model ("favorites" collection)
 utils/mythApi.js       fetch helpers for the external API
 templates/             EJS views
 templates/partials/    header, footer, entry card, entry list, attested filter
+public/css/style.css   Percy Jackson blue and gold theme
 ```
 
 ## Running locally

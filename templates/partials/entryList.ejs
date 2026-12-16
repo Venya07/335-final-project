@@ -1,5 +1,5 @@
 <p><%= entries.length %> <%= entries.length === 1 ? "entry" : "entries" %></p>
-<ul>
+<ul class="entries">
    <% entries.forEach((entry) => { %>
    <%- include("entryCard", { entry }) %>
    <% }); %>

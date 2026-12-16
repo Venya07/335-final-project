@@ -1,0 +1,47 @@
+/* Percy Jackson theme: Camp Half-Blood blue and gold */
+body {
+   background-color: #1c3f75;
+   color: #ffffff;
+   font-family: Georgia, serif;
+   font-size: 17px;
+}
+
+h1, h2, h3 {
+   color: #f5c542;
+}
+
+a {
+   color: #f5c542;
+}
+
+/* Categories as simple boxes instead of a bullet list */
+.categories {
+   list-style: none;
+   padding: 0;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+}
+
+.categories a {
+   display: block;
+   padding: 10px 18px;
+   border: 2px solid #f5c542;
+   border-radius: 6px;
+   text-decoration: none;
+   text-transform: capitalize;
+}
+
+/* Each browse/search result in its own box */
+.entries {
+   list-style: none;
+   padding: 0;
+}
+
+.entries li {
+   background-color: #142d55;
+   border: 2px solid #f5c542;
+   border-radius: 6px;
+   padding: 12px 16px;
+   margin-bottom: 12px;
+}

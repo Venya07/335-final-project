@@ -1,7 +1,7 @@
 <%- include("partials/header") %>
    <h1><%= heading %></h1>
 
-   <ul>
+   <ul class="categories">
       <li><a href="/entries">all</a></li>
       <% categories.forEach((category) => { %>
       <li><a href="/entries/category/<%= category %>"><%= category %></a></li>
