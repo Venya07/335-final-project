@@ -1,5 +1,21 @@
 # Myths of Sparta
 
+**Submitted by:** Venya Goyal (DIRECTORY_ID)
+
+**Group Members:** Venya Goyal (DIRECTORY_ID)
+
+**App Description:** Browse, search and filter Greek mythology and Sparta entries (gods, creatures, heroes, places and more) from an external API, and save favorites with personal notes to MongoDB.
+
+**YouTube Video Link:** YOUTUBE_LINK
+
+**APIs:** Acenes of Sparta API ([https://acenes-of-sparta.pages.dev/api/v1/entries.json](https://acenes-of-sparta.pages.dev/api/v1/entries.json))
+
+**Contact Email:** CONTACT_EMAIL
+
+**Deployed App Link:** RENDER_LINK
+
+---
+
 CMSC335 final project. A Node.js / Express / EJS web app for browsing Greek
 mythology and Sparta entries from a free external API, with a MongoDB-backed
 "My Favorites" list.
@@ -20,6 +36,7 @@ mythology and Sparta entries from a free external API, with a MongoDB-backed
 - Express 5 with two routers (`routes/entries.js`, `routes/favorites.js`)
 - EJS templates with partials (`templates/`)
 - MongoDB Atlas through Mongoose (`models/Favorite.js`)
+- CSS in `public/css/style.css` (background-color, color, font-size) with the Google Font Cinzel for headings
 
 ## External API
 
