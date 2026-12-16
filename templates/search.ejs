@@ -1,0 +1,23 @@
+<%- include("partials/header") %>
+   <h1>Search Results</h1>
+
+   <form class="search-form big" action="/entries/search" method="get">
+      <input type="search" name="q" value="<%= query %>" placeholder="Search by name" aria-label="Search by name" required>
+      <% if (attestedOnly) { %>
+      <input type="hidden" name="attested" value="true">
+      <% } %>
+      <input type="submit" value="Search">
+   </form>
+
+   <% if (query === "") { %>
+   <p class="empty">Enter a name to search for.</p>
+   <% } else { %>
+   <%- include("partials/attestedFilter", { formAction: "/entries/search", query, attestedOnly }) %>
+      <% if (entries.length === 0) { %>
+   <p class="empty">No results for "<%= query %>".</p>
+      <% } else { %>
+   <p>Results for "<strong><%= query %></strong>":</p>
+   <%- include("partials/entryList", { entries }) %>
+      <% } %>
+   <% } %>
+<%- include("partials/footer") %>

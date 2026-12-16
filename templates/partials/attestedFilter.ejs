@@ -1,0 +1,10 @@
+<form class="filter-form" action="<%= formAction %>" method="get">
+   <% if (typeof query !== "undefined" && query !== "") { %>
+   <input type="hidden" name="q" value="<%= query %>">
+   <% } %>
+   <label>
+      <input type="checkbox" name="attested" value="true" <%= attestedOnly ? "checked" : "" %> onchange="this.form.submit()">
+      Attested only
+   </label>
+   <noscript><input type="submit" value="Apply"></noscript>
+</form>

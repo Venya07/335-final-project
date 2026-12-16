@@ -1,0 +1,32 @@
+<%- include("partials/header") %>
+   <section class="hero">
+      <h1>Gods, Monsters &amp; the Warriors of Sparta</h1>
+      <p>
+         Greek mythology is the body of stories the ancient Greeks told about their gods,
+         heroes and monsters: Zeus ruling from Mount Olympus, the Titans he overthrew,
+         and creatures like the Hydra and the Minotaur. These myths explained the world
+         around them and shaped their art, religion and politics.
+      </p>
+      <p>
+         Sparta was the city-state in the Peloponnese famous for its warriors. Spartan
+         boys trained from the age of seven in the <em>agoge</em>, and in 480 BC King
+         Leonidas and his 300 Spartans held the pass at Thermopylae against the Persian army.
+      </p>
+      <p>
+         Browse the entries below by category, search by name, and save your favorites
+         with a personal note.
+      </p>
+      <form class="search-form big" action="/entries/search" method="get">
+         <input type="search" name="q" placeholder="Try Zeus, Leonidas, Hydra..." aria-label="Search by name" required>
+         <input type="submit" value="Search">
+      </form>
+   </section>
+
+   <h2>Categories</h2>
+   <ul class="category-grid">
+      <% categories.forEach((category) => { %>
+      <li><a href="/entries/category/<%= category %>"><%= category %></a></li>
+      <% }); %>
+   </ul>
+   <p><a href="/entries">Browse all entries</a></p>
+<%- include("partials/footer") %>

@@ -1,0 +1,34 @@
+<%- include("partials/header") %>
+   <h1>My Favorites</h1>
+
+   <% if (removed !== "") { %>
+   <p class="success">Removed <%= removed %> from your favorites.</p>
+   <% } %>
+
+   <% if (favorites.length === 0) { %>
+   <p class="empty">You have no favorites yet. <a href="/entries">Browse entries</a> to add some.</p>
+   <% } else { %>
+   <table class="favorites-table">
+      <tr><th>Name</th><th>Category</th><th>Note</th><th>Saved</th><th></th></tr>
+      <% favorites.forEach((favorite) => { %>
+      <tr>
+         <td><a href="/entries/<%= encodeURIComponent(favorite.entryId) %>"><%= favorite.name %></a></td>
+         <td><%= favorite.category %></td>
+         <td><%= favorite.note || "—" %></td>
+         <td><%= favorite.createdAt.toLocaleDateString() %></td>
+         <td>
+            <form action="/favorites/<%= encodeURIComponent(favorite.entryId) %>/delete" method="post">
+               <input type="submit" class="danger" value="Remove">
+            </form>
+         </td>
+      </tr>
+      <% }); %>
+   </table>
+   <% } %>
+
+   <script>
+      document.querySelectorAll("form .danger").forEach((button) => {
+         button.form.onsubmit = () => window.confirm("Remove this favorite?");
+      });
+   </script>
+<%- include("partials/footer") %>

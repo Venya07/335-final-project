@@ -1,0 +1,51 @@
+<%- include("partials/header") %>
+   <article class="entry">
+      <h1><%= entry.name %></h1>
+      <p class="meta">
+         <a class="category-tag" href="/entries/category/<%= entry.category %>"><%= entry.category %></a>
+         <% if (entry.attested_in_ancient_sources) { %>
+         <span class="badge">Attested</span>
+         <% } %>
+      </p>
+
+      <p><strong>Pronunciation: </strong><%= entry.pronunciation ?? "Not available" %></p>
+
+      <h2>Summary</h2>
+      <p><%= entry.summary %></p>
+
+      <h2>Description</h2>
+      <p class="description"><%= entry.description || "No description available." %></p>
+
+      <h2>Ancient Sources</h2>
+      <% if (sources.length === 0) { %>
+      <p class="empty">No ancient sources listed.</p>
+      <% } else { %>
+      <ul>
+         <% sources.forEach((source) => { %>
+         <li><%= source %></li>
+         <% }); %>
+      </ul>
+      <% } %>
+   </article>
+
+   <section class="favorite-box">
+      <h2><%= favorite ? "In Your Favorites" : "Save to Favorites" %></h2>
+      <% if (saved) { %>
+      <p class="success">Saved to your favorites.</p>
+      <% } %>
+      <form action="/favorites" method="post">
+         <input type="hidden" name="entryId" value="<%= entry.id %>">
+         <label for="note"><strong>Note (optional, up to 200 characters):</strong></label><br>
+         <textarea id="note" name="note" rows="3" cols="60" maxlength="200"><%= favorite ? favorite.note : "" %></textarea>
+         <br>
+         <input type="submit" value="<%= favorite ? "Update Note" : "Save to Favorites" %>">
+      </form>
+      <% if (favorite) { %>
+      <form action="/favorites/<%= encodeURIComponent(entry.id) %>/delete" method="post">
+         <input type="submit" class="danger" value="Remove from Favorites">
+      </form>
+      <% } %>
+   </section>
+   <hr>
+   <a href="/entries">Back to all entries</a>
+<%- include("partials/footer") %>
